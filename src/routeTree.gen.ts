@@ -10,33 +10,397 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CustomerRouteImport } from './routes/customer'
+import { Route as EmployeeRouteImport } from './routes/employee'
+import { Route as HrAdminRouteImport } from './routes/hr-admin'
+import { Route as KioskRouteImport } from './routes/kiosk'
+import { Route as StoreAdminRouteImport } from './routes/store-admin'
+import { Route as SystemAdminRouteImport } from './routes/system-admin'
+import { Route as CustomerIndexRouteImport } from './routes/customer.index'
+import { Route as CustomerFacilitiesRouteImport } from './routes/customer.facilities'
+import { Route as CustomerMapRouteImport } from './routes/customer.map'
+import { Route as CustomerStoreRouteImport } from './routes/customer.store'
+import { Route as EmployeeIndexRouteImport } from './routes/employee.index'
+import { Route as EmployeeAnnouncementsRouteImport } from './routes/employee.announcements'
+import { Route as EmployeeBenefitsRouteImport } from './routes/employee.benefits'
+import { Route as EmployeeProfileRouteImport } from './routes/employee.profile'
+import { Route as EmployeeTasksRouteImport } from './routes/employee.tasks'
+import { Route as HrAdminAnnouncementsRouteImport } from './routes/hr-admin.announcements'
+import { Route as HrAdminBenefitsRouteImport } from './routes/hr-admin.benefits'
+import { Route as KioskIndexRouteImport } from './routes/kiosk.index'
+import { Route as KioskFacilitiesRouteImport } from './routes/kiosk.facilities'
+import { Route as KioskMapRouteImport } from './routes/kiosk.map'
+import { Route as KioskStoreRouteImport } from './routes/kiosk.store'
+import { Route as StoreAdminFacilitiesRouteImport } from './routes/store-admin.facilities'
+import { Route as StoreAdminProductsRouteImport } from './routes/store-admin.products'
+import { Route as StoreAdminSectionsRouteImport } from './routes/store-admin.sections'
+import { Route as SystemAdminIndexRouteImport } from './routes/system-admin.index'
+import { Route as CustomerProductsIndexRouteImport } from './routes/customer.products.index'
+import { Route as CustomerProductsProductIdRouteImport } from './routes/customer.products.$productId'
+import { Route as KioskProductsIndexRouteImport } from './routes/kiosk.products.index'
+import { Route as KioskProductsProductIdRouteImport } from './routes/kiosk.products.$productId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerRoute = CustomerRouteImport.update({
+  id: '/customer',
+  path: '/customer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmployeeRoute = EmployeeRouteImport.update({
+  id: '/employee',
+  path: '/employee',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrAdminRoute = HrAdminRouteImport.update({
+  id: '/hr-admin',
+  path: '/hr-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KioskRoute = KioskRouteImport.update({
+  id: '/kiosk',
+  path: '/kiosk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreAdminRoute = StoreAdminRouteImport.update({
+  id: '/store-admin',
+  path: '/store-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SystemAdminRoute = SystemAdminRouteImport.update({
+  id: '/system-admin',
+  path: '/system-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerIndexRoute = CustomerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CustomerRoute,
+} as any)
+const CustomerFacilitiesRoute = CustomerFacilitiesRouteImport.update({
+  id: '/facilities',
+  path: '/facilities',
+  getParentRoute: () => CustomerRoute,
+} as any)
+const CustomerMapRoute = CustomerMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => CustomerRoute,
+} as any)
+const CustomerStoreRoute = CustomerStoreRouteImport.update({
+  id: '/store',
+  path: '/store',
+  getParentRoute: () => CustomerRoute,
+} as any)
+const EmployeeIndexRoute = EmployeeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EmployeeRoute,
+} as any)
+const EmployeeAnnouncementsRoute = EmployeeAnnouncementsRouteImport.update({
+  id: '/announcements',
+  path: '/announcements',
+  getParentRoute: () => EmployeeRoute,
+} as any)
+const EmployeeBenefitsRoute = EmployeeBenefitsRouteImport.update({
+  id: '/benefits',
+  path: '/benefits',
+  getParentRoute: () => EmployeeRoute,
+} as any)
+const EmployeeProfileRoute = EmployeeProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => EmployeeRoute,
+} as any)
+const EmployeeTasksRoute = EmployeeTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => EmployeeRoute,
+} as any)
+const HrAdminAnnouncementsRoute = HrAdminAnnouncementsRouteImport.update({
+  id: '/announcements',
+  path: '/announcements',
+  getParentRoute: () => HrAdminRoute,
+} as any)
+const HrAdminBenefitsRoute = HrAdminBenefitsRouteImport.update({
+  id: '/benefits',
+  path: '/benefits',
+  getParentRoute: () => HrAdminRoute,
+} as any)
+const KioskIndexRoute = KioskIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => KioskRoute,
+} as any)
+const KioskFacilitiesRoute = KioskFacilitiesRouteImport.update({
+  id: '/facilities',
+  path: '/facilities',
+  getParentRoute: () => KioskRoute,
+} as any)
+const KioskMapRoute = KioskMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => KioskRoute,
+} as any)
+const KioskStoreRoute = KioskStoreRouteImport.update({
+  id: '/store',
+  path: '/store',
+  getParentRoute: () => KioskRoute,
+} as any)
+const StoreAdminFacilitiesRoute = StoreAdminFacilitiesRouteImport.update({
+  id: '/facilities',
+  path: '/facilities',
+  getParentRoute: () => StoreAdminRoute,
+} as any)
+const StoreAdminProductsRoute = StoreAdminProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => StoreAdminRoute,
+} as any)
+const StoreAdminSectionsRoute = StoreAdminSectionsRouteImport.update({
+  id: '/sections',
+  path: '/sections',
+  getParentRoute: () => StoreAdminRoute,
+} as any)
+const SystemAdminIndexRoute = SystemAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SystemAdminRoute,
+} as any)
+const CustomerProductsIndexRoute = CustomerProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => CustomerRoute,
+} as any)
+const CustomerProductsProductIdRoute =
+  CustomerProductsProductIdRouteImport.update({
+    id: '/products/$productId',
+    path: '/products/$productId',
+    getParentRoute: () => CustomerRoute,
+  } as any)
+const KioskProductsIndexRoute = KioskProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => KioskRoute,
+} as any)
+const KioskProductsProductIdRoute = KioskProductsProductIdRouteImport.update({
+  id: '/products/$productId',
+  path: '/products/$productId',
+  getParentRoute: () => KioskRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/customer': typeof CustomerRouteWithChildren
+  '/employee': typeof EmployeeRouteWithChildren
+  '/hr-admin': typeof HrAdminRouteWithChildren
+  '/kiosk': typeof KioskRouteWithChildren
+  '/store-admin': typeof StoreAdminRouteWithChildren
+  '/system-admin': typeof SystemAdminRouteWithChildren
+  '/customer/facilities': typeof CustomerFacilitiesRoute
+  '/customer/map': typeof CustomerMapRoute
+  '/customer/store': typeof CustomerStoreRoute
+  '/employee/announcements': typeof EmployeeAnnouncementsRoute
+  '/employee/benefits': typeof EmployeeBenefitsRoute
+  '/employee/profile': typeof EmployeeProfileRoute
+  '/employee/tasks': typeof EmployeeTasksRoute
+  '/hr-admin/announcements': typeof HrAdminAnnouncementsRoute
+  '/hr-admin/benefits': typeof HrAdminBenefitsRoute
+  '/kiosk/facilities': typeof KioskFacilitiesRoute
+  '/kiosk/map': typeof KioskMapRoute
+  '/kiosk/store': typeof KioskStoreRoute
+  '/store-admin/facilities': typeof StoreAdminFacilitiesRoute
+  '/store-admin/products': typeof StoreAdminProductsRoute
+  '/store-admin/sections': typeof StoreAdminSectionsRoute
+  '/customer/': typeof CustomerIndexRoute
+  '/employee/': typeof EmployeeIndexRoute
+  '/kiosk/': typeof KioskIndexRoute
+  '/system-admin/': typeof SystemAdminIndexRoute
+  '/customer/products/$productId': typeof CustomerProductsProductIdRoute
+  '/kiosk/products/$productId': typeof KioskProductsProductIdRoute
+  '/customer/products/': typeof CustomerProductsIndexRoute
+  '/kiosk/products/': typeof KioskProductsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/hr-admin': typeof HrAdminRouteWithChildren
+  '/store-admin': typeof StoreAdminRouteWithChildren
+  '/customer/facilities': typeof CustomerFacilitiesRoute
+  '/customer/map': typeof CustomerMapRoute
+  '/customer/store': typeof CustomerStoreRoute
+  '/employee/announcements': typeof EmployeeAnnouncementsRoute
+  '/employee/benefits': typeof EmployeeBenefitsRoute
+  '/employee/profile': typeof EmployeeProfileRoute
+  '/employee/tasks': typeof EmployeeTasksRoute
+  '/hr-admin/announcements': typeof HrAdminAnnouncementsRoute
+  '/hr-admin/benefits': typeof HrAdminBenefitsRoute
+  '/kiosk/facilities': typeof KioskFacilitiesRoute
+  '/kiosk/map': typeof KioskMapRoute
+  '/kiosk/store': typeof KioskStoreRoute
+  '/store-admin/facilities': typeof StoreAdminFacilitiesRoute
+  '/store-admin/products': typeof StoreAdminProductsRoute
+  '/store-admin/sections': typeof StoreAdminSectionsRoute
+  '/customer': typeof CustomerIndexRoute
+  '/employee': typeof EmployeeIndexRoute
+  '/kiosk': typeof KioskIndexRoute
+  '/system-admin': typeof SystemAdminIndexRoute
+  '/customer/products/$productId': typeof CustomerProductsProductIdRoute
+  '/kiosk/products/$productId': typeof KioskProductsProductIdRoute
+  '/customer/products': typeof CustomerProductsIndexRoute
+  '/kiosk/products': typeof KioskProductsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/customer': typeof CustomerRouteWithChildren
+  '/employee': typeof EmployeeRouteWithChildren
+  '/hr-admin': typeof HrAdminRouteWithChildren
+  '/kiosk': typeof KioskRouteWithChildren
+  '/store-admin': typeof StoreAdminRouteWithChildren
+  '/system-admin': typeof SystemAdminRouteWithChildren
+  '/customer/facilities': typeof CustomerFacilitiesRoute
+  '/customer/map': typeof CustomerMapRoute
+  '/customer/store': typeof CustomerStoreRoute
+  '/employee/announcements': typeof EmployeeAnnouncementsRoute
+  '/employee/benefits': typeof EmployeeBenefitsRoute
+  '/employee/profile': typeof EmployeeProfileRoute
+  '/employee/tasks': typeof EmployeeTasksRoute
+  '/hr-admin/announcements': typeof HrAdminAnnouncementsRoute
+  '/hr-admin/benefits': typeof HrAdminBenefitsRoute
+  '/kiosk/facilities': typeof KioskFacilitiesRoute
+  '/kiosk/map': typeof KioskMapRoute
+  '/kiosk/store': typeof KioskStoreRoute
+  '/store-admin/facilities': typeof StoreAdminFacilitiesRoute
+  '/store-admin/products': typeof StoreAdminProductsRoute
+  '/store-admin/sections': typeof StoreAdminSectionsRoute
+  '/customer/': typeof CustomerIndexRoute
+  '/employee/': typeof EmployeeIndexRoute
+  '/kiosk/': typeof KioskIndexRoute
+  '/system-admin/': typeof SystemAdminIndexRoute
+  '/customer/products/$productId': typeof CustomerProductsProductIdRoute
+  '/kiosk/products/$productId': typeof KioskProductsProductIdRoute
+  '/customer/products/': typeof CustomerProductsIndexRoute
+  '/kiosk/products/': typeof KioskProductsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/customer'
+    | '/employee'
+    | '/hr-admin'
+    | '/kiosk'
+    | '/store-admin'
+    | '/system-admin'
+    | '/customer/facilities'
+    | '/customer/map'
+    | '/customer/store'
+    | '/employee/announcements'
+    | '/employee/benefits'
+    | '/employee/profile'
+    | '/employee/tasks'
+    | '/hr-admin/announcements'
+    | '/hr-admin/benefits'
+    | '/kiosk/facilities'
+    | '/kiosk/map'
+    | '/kiosk/store'
+    | '/store-admin/facilities'
+    | '/store-admin/products'
+    | '/store-admin/sections'
+    | '/customer/'
+    | '/employee/'
+    | '/kiosk/'
+    | '/system-admin/'
+    | '/customer/products/$productId'
+    | '/kiosk/products/$productId'
+    | '/customer/products/'
+    | '/kiosk/products/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/hr-admin'
+    | '/store-admin'
+    | '/customer/facilities'
+    | '/customer/map'
+    | '/customer/store'
+    | '/employee/announcements'
+    | '/employee/benefits'
+    | '/employee/profile'
+    | '/employee/tasks'
+    | '/hr-admin/announcements'
+    | '/hr-admin/benefits'
+    | '/kiosk/facilities'
+    | '/kiosk/map'
+    | '/kiosk/store'
+    | '/store-admin/facilities'
+    | '/store-admin/products'
+    | '/store-admin/sections'
+    | '/customer'
+    | '/employee'
+    | '/kiosk'
+    | '/system-admin'
+    | '/customer/products/$productId'
+    | '/kiosk/products/$productId'
+    | '/customer/products'
+    | '/kiosk/products'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/customer'
+    | '/employee'
+    | '/hr-admin'
+    | '/kiosk'
+    | '/store-admin'
+    | '/system-admin'
+    | '/customer/facilities'
+    | '/customer/map'
+    | '/customer/store'
+    | '/employee/announcements'
+    | '/employee/benefits'
+    | '/employee/profile'
+    | '/employee/tasks'
+    | '/hr-admin/announcements'
+    | '/hr-admin/benefits'
+    | '/kiosk/facilities'
+    | '/kiosk/map'
+    | '/kiosk/store'
+    | '/store-admin/facilities'
+    | '/store-admin/products'
+    | '/store-admin/sections'
+    | '/customer/'
+    | '/employee/'
+    | '/kiosk/'
+    | '/system-admin/'
+    | '/customer/products/$productId'
+    | '/kiosk/products/$productId'
+    | '/customer/products/'
+    | '/kiosk/products/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  CustomerRoute: typeof CustomerRouteWithChildren
+  EmployeeRoute: typeof EmployeeRouteWithChildren
+  HrAdminRoute: typeof HrAdminRouteWithChildren
+  KioskRoute: typeof KioskRouteWithChildren
+  StoreAdminRoute: typeof StoreAdminRouteWithChildren
+  SystemAdminRoute: typeof SystemAdminRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +412,331 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer': {
+      id: '/customer'
+      path: '/customer'
+      fullPath: '/customer'
+      preLoaderRoute: typeof CustomerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/employee': {
+      id: '/employee'
+      path: '/employee'
+      fullPath: '/employee'
+      preLoaderRoute: typeof EmployeeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr-admin': {
+      id: '/hr-admin'
+      path: '/hr-admin'
+      fullPath: '/hr-admin'
+      preLoaderRoute: typeof HrAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kiosk': {
+      id: '/kiosk'
+      path: '/kiosk'
+      fullPath: '/kiosk'
+      preLoaderRoute: typeof KioskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store-admin': {
+      id: '/store-admin'
+      path: '/store-admin'
+      fullPath: '/store-admin'
+      preLoaderRoute: typeof StoreAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/system-admin': {
+      id: '/system-admin'
+      path: '/system-admin'
+      fullPath: '/system-admin'
+      preLoaderRoute: typeof SystemAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer/': {
+      id: '/customer/'
+      path: '/'
+      fullPath: '/customer/'
+      preLoaderRoute: typeof CustomerIndexRouteImport
+      parentRoute: typeof CustomerRoute
+    }
+    '/customer/facilities': {
+      id: '/customer/facilities'
+      path: '/facilities'
+      fullPath: '/customer/facilities'
+      preLoaderRoute: typeof CustomerFacilitiesRouteImport
+      parentRoute: typeof CustomerRoute
+    }
+    '/customer/map': {
+      id: '/customer/map'
+      path: '/map'
+      fullPath: '/customer/map'
+      preLoaderRoute: typeof CustomerMapRouteImport
+      parentRoute: typeof CustomerRoute
+    }
+    '/customer/store': {
+      id: '/customer/store'
+      path: '/store'
+      fullPath: '/customer/store'
+      preLoaderRoute: typeof CustomerStoreRouteImport
+      parentRoute: typeof CustomerRoute
+    }
+    '/employee/': {
+      id: '/employee/'
+      path: '/'
+      fullPath: '/employee/'
+      preLoaderRoute: typeof EmployeeIndexRouteImport
+      parentRoute: typeof EmployeeRoute
+    }
+    '/employee/announcements': {
+      id: '/employee/announcements'
+      path: '/announcements'
+      fullPath: '/employee/announcements'
+      preLoaderRoute: typeof EmployeeAnnouncementsRouteImport
+      parentRoute: typeof EmployeeRoute
+    }
+    '/employee/benefits': {
+      id: '/employee/benefits'
+      path: '/benefits'
+      fullPath: '/employee/benefits'
+      preLoaderRoute: typeof EmployeeBenefitsRouteImport
+      parentRoute: typeof EmployeeRoute
+    }
+    '/employee/profile': {
+      id: '/employee/profile'
+      path: '/profile'
+      fullPath: '/employee/profile'
+      preLoaderRoute: typeof EmployeeProfileRouteImport
+      parentRoute: typeof EmployeeRoute
+    }
+    '/employee/tasks': {
+      id: '/employee/tasks'
+      path: '/tasks'
+      fullPath: '/employee/tasks'
+      preLoaderRoute: typeof EmployeeTasksRouteImport
+      parentRoute: typeof EmployeeRoute
+    }
+    '/hr-admin/announcements': {
+      id: '/hr-admin/announcements'
+      path: '/announcements'
+      fullPath: '/hr-admin/announcements'
+      preLoaderRoute: typeof HrAdminAnnouncementsRouteImport
+      parentRoute: typeof HrAdminRoute
+    }
+    '/hr-admin/benefits': {
+      id: '/hr-admin/benefits'
+      path: '/benefits'
+      fullPath: '/hr-admin/benefits'
+      preLoaderRoute: typeof HrAdminBenefitsRouteImport
+      parentRoute: typeof HrAdminRoute
+    }
+    '/kiosk/': {
+      id: '/kiosk/'
+      path: '/'
+      fullPath: '/kiosk/'
+      preLoaderRoute: typeof KioskIndexRouteImport
+      parentRoute: typeof KioskRoute
+    }
+    '/kiosk/facilities': {
+      id: '/kiosk/facilities'
+      path: '/facilities'
+      fullPath: '/kiosk/facilities'
+      preLoaderRoute: typeof KioskFacilitiesRouteImport
+      parentRoute: typeof KioskRoute
+    }
+    '/kiosk/map': {
+      id: '/kiosk/map'
+      path: '/map'
+      fullPath: '/kiosk/map'
+      preLoaderRoute: typeof KioskMapRouteImport
+      parentRoute: typeof KioskRoute
+    }
+    '/kiosk/store': {
+      id: '/kiosk/store'
+      path: '/store'
+      fullPath: '/kiosk/store'
+      preLoaderRoute: typeof KioskStoreRouteImport
+      parentRoute: typeof KioskRoute
+    }
+    '/store-admin/facilities': {
+      id: '/store-admin/facilities'
+      path: '/facilities'
+      fullPath: '/store-admin/facilities'
+      preLoaderRoute: typeof StoreAdminFacilitiesRouteImport
+      parentRoute: typeof StoreAdminRoute
+    }
+    '/store-admin/products': {
+      id: '/store-admin/products'
+      path: '/products'
+      fullPath: '/store-admin/products'
+      preLoaderRoute: typeof StoreAdminProductsRouteImport
+      parentRoute: typeof StoreAdminRoute
+    }
+    '/store-admin/sections': {
+      id: '/store-admin/sections'
+      path: '/sections'
+      fullPath: '/store-admin/sections'
+      preLoaderRoute: typeof StoreAdminSectionsRouteImport
+      parentRoute: typeof StoreAdminRoute
+    }
+    '/system-admin/': {
+      id: '/system-admin/'
+      path: '/'
+      fullPath: '/system-admin/'
+      preLoaderRoute: typeof SystemAdminIndexRouteImport
+      parentRoute: typeof SystemAdminRoute
+    }
+    '/customer/products/': {
+      id: '/customer/products/'
+      path: '/products'
+      fullPath: '/customer/products/'
+      preLoaderRoute: typeof CustomerProductsIndexRouteImport
+      parentRoute: typeof CustomerRoute
+    }
+    '/customer/products/$productId': {
+      id: '/customer/products/$productId'
+      path: '/products/$productId'
+      fullPath: '/customer/products/$productId'
+      preLoaderRoute: typeof CustomerProductsProductIdRouteImport
+      parentRoute: typeof CustomerRoute
+    }
+    '/kiosk/products/': {
+      id: '/kiosk/products/'
+      path: '/products'
+      fullPath: '/kiosk/products/'
+      preLoaderRoute: typeof KioskProductsIndexRouteImport
+      parentRoute: typeof KioskRoute
+    }
+    '/kiosk/products/$productId': {
+      id: '/kiosk/products/$productId'
+      path: '/products/$productId'
+      fullPath: '/kiosk/products/$productId'
+      preLoaderRoute: typeof KioskProductsProductIdRouteImport
+      parentRoute: typeof KioskRoute
+    }
   }
 }
 
+interface CustomerRouteChildren {
+  CustomerFacilitiesRoute: typeof CustomerFacilitiesRoute
+  CustomerMapRoute: typeof CustomerMapRoute
+  CustomerStoreRoute: typeof CustomerStoreRoute
+  CustomerIndexRoute: typeof CustomerIndexRoute
+  CustomerProductsProductIdRoute: typeof CustomerProductsProductIdRoute
+  CustomerProductsIndexRoute: typeof CustomerProductsIndexRoute
+}
+
+const CustomerRouteChildren: CustomerRouteChildren = {
+  CustomerFacilitiesRoute: CustomerFacilitiesRoute,
+  CustomerMapRoute: CustomerMapRoute,
+  CustomerStoreRoute: CustomerStoreRoute,
+  CustomerIndexRoute: CustomerIndexRoute,
+  CustomerProductsProductIdRoute: CustomerProductsProductIdRoute,
+  CustomerProductsIndexRoute: CustomerProductsIndexRoute,
+}
+
+const CustomerRouteWithChildren = CustomerRoute._addFileChildren(
+  CustomerRouteChildren,
+)
+
+interface EmployeeRouteChildren {
+  EmployeeAnnouncementsRoute: typeof EmployeeAnnouncementsRoute
+  EmployeeBenefitsRoute: typeof EmployeeBenefitsRoute
+  EmployeeProfileRoute: typeof EmployeeProfileRoute
+  EmployeeTasksRoute: typeof EmployeeTasksRoute
+  EmployeeIndexRoute: typeof EmployeeIndexRoute
+}
+
+const EmployeeRouteChildren: EmployeeRouteChildren = {
+  EmployeeAnnouncementsRoute: EmployeeAnnouncementsRoute,
+  EmployeeBenefitsRoute: EmployeeBenefitsRoute,
+  EmployeeProfileRoute: EmployeeProfileRoute,
+  EmployeeTasksRoute: EmployeeTasksRoute,
+  EmployeeIndexRoute: EmployeeIndexRoute,
+}
+
+const EmployeeRouteWithChildren = EmployeeRoute._addFileChildren(
+  EmployeeRouteChildren,
+)
+
+interface HrAdminRouteChildren {
+  HrAdminAnnouncementsRoute: typeof HrAdminAnnouncementsRoute
+  HrAdminBenefitsRoute: typeof HrAdminBenefitsRoute
+}
+
+const HrAdminRouteChildren: HrAdminRouteChildren = {
+  HrAdminAnnouncementsRoute: HrAdminAnnouncementsRoute,
+  HrAdminBenefitsRoute: HrAdminBenefitsRoute,
+}
+
+const HrAdminRouteWithChildren =
+  HrAdminRoute._addFileChildren(HrAdminRouteChildren)
+
+interface KioskRouteChildren {
+  KioskFacilitiesRoute: typeof KioskFacilitiesRoute
+  KioskMapRoute: typeof KioskMapRoute
+  KioskStoreRoute: typeof KioskStoreRoute
+  KioskIndexRoute: typeof KioskIndexRoute
+  KioskProductsProductIdRoute: typeof KioskProductsProductIdRoute
+  KioskProductsIndexRoute: typeof KioskProductsIndexRoute
+}
+
+const KioskRouteChildren: KioskRouteChildren = {
+  KioskFacilitiesRoute: KioskFacilitiesRoute,
+  KioskMapRoute: KioskMapRoute,
+  KioskStoreRoute: KioskStoreRoute,
+  KioskIndexRoute: KioskIndexRoute,
+  KioskProductsProductIdRoute: KioskProductsProductIdRoute,
+  KioskProductsIndexRoute: KioskProductsIndexRoute,
+}
+
+const KioskRouteWithChildren = KioskRoute._addFileChildren(KioskRouteChildren)
+
+interface StoreAdminRouteChildren {
+  StoreAdminFacilitiesRoute: typeof StoreAdminFacilitiesRoute
+  StoreAdminProductsRoute: typeof StoreAdminProductsRoute
+  StoreAdminSectionsRoute: typeof StoreAdminSectionsRoute
+}
+
+const StoreAdminRouteChildren: StoreAdminRouteChildren = {
+  StoreAdminFacilitiesRoute: StoreAdminFacilitiesRoute,
+  StoreAdminProductsRoute: StoreAdminProductsRoute,
+  StoreAdminSectionsRoute: StoreAdminSectionsRoute,
+}
+
+const StoreAdminRouteWithChildren = StoreAdminRoute._addFileChildren(
+  StoreAdminRouteChildren,
+)
+
+interface SystemAdminRouteChildren {
+  SystemAdminIndexRoute: typeof SystemAdminIndexRoute
+}
+
+const SystemAdminRouteChildren: SystemAdminRouteChildren = {
+  SystemAdminIndexRoute: SystemAdminIndexRoute,
+}
+
+const SystemAdminRouteWithChildren = SystemAdminRoute._addFileChildren(
+  SystemAdminRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  CustomerRoute: CustomerRouteWithChildren,
+  EmployeeRoute: EmployeeRouteWithChildren,
+  HrAdminRoute: HrAdminRouteWithChildren,
+  KioskRoute: KioskRouteWithChildren,
+  StoreAdminRoute: StoreAdminRouteWithChildren,
+  SystemAdminRoute: SystemAdminRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

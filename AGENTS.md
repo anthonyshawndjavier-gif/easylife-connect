@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All app data is demo state in `src/lib/demo-store.tsx` (React context, persisted to localStorage, hydrated in an effect); seed data lives in `src/lib/demo-data.ts`. Why: the prototype has no backend, and reading storage during render breaks SSR hydration.
+- Pure rules (search, product location, task status) live in `src/lib/demo-logic.ts` with tests in `src/test/`. Why: keeps the rules testable without rendering.
+- Each workspace is a layout route (`customer.tsx`, `employee.tsx`, `store-admin.tsx`, `hr-admin.tsx`, `system-admin.tsx`, `kiosk.tsx`) that wraps `<Outlet />` in `AppShell` or `KioskShell`; nav and demo profiles are defined in `src/lib/workspaces.ts`. Why: one place controls role-aware navigation.
+- Customer and kiosk pages share the views in `src/components/shopper/` via a `mode` prop. Why: kiosk is the same journey with larger touch targets, not a fork.
+- Admin list/edit screens use the generic `ResourceManager` in `src/components/admin/resource-manager.tsx`. Why: consistent CRUD, toasts and audit logging.
+- Route `head()` uses `pageHead()` from `src/lib/seo.ts`. Why: consistent titles and share tags.
