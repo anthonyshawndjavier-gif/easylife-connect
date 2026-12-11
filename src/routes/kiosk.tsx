@@ -21,9 +21,14 @@ function KioskLayout() {
                 Kiosk · Prototype
               </span>
             </p>
-            <p className="mt-1 text-sm text-primary-foreground/70">Self-service · PRG Demo Store — Cebu</p>
+            <p className="mt-1 text-sm text-primary-foreground/70">
+              Self-service · PRG Demo Store — Cebu
+            </p>
           </div>
-          <Link to="/" className="text-sm text-primary-foreground/70 underline-offset-4 hover:underline">
+          <Link
+            to="/"
+            className="text-sm text-primary-foreground/70 underline-offset-4 hover:underline"
+          >
             Exit kiosk (demo)
           </Link>
         </div>

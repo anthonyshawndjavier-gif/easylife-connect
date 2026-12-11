@@ -22,12 +22,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 export type WorkspaceId =
-  | "customer"
-  | "employee"
-  | "store-admin"
-  | "hr-admin"
-  | "system-admin"
-  | "kiosk";
+  "customer" | "employee" | "store-admin" | "hr-admin" | "system-admin" | "kiosk";
 
 type StaticPath =
   | "/customer"
@@ -76,7 +71,12 @@ export const WORKSPACES: Record<WorkspaceId, Workspace> = {
     tagline: "Find products, sections and facilities in a store.",
     icon: ShoppingBag,
     admin: false,
-    profile: { name: "Alex Gomez", role: "Demo customer", context: "Shopping as a guest", initials: "AG" },
+    profile: {
+      name: "Alex Gomez",
+      role: "Demo customer",
+      context: "Shopping as a guest",
+      initials: "AG",
+    },
     nav: [
       item("Home", "/customer", Home, true),
       item("Find a Product", "/customer/products", Search),
@@ -92,7 +92,12 @@ export const WORKSPACES: Record<WorkspaceId, Workspace> = {
     tagline: "Benefits, personal reminders and company updates.",
     icon: UserRound,
     admin: false,
-    profile: { name: "Jamie Reyes", role: "Sales Associate", context: "PRG Demo Store — Cebu", initials: "JR" },
+    profile: {
+      name: "Jamie Reyes",
+      role: "Sales Associate",
+      context: "PRG Demo Store — Cebu",
+      initials: "JR",
+    },
     nav: [
       item("Dashboard", "/employee", LayoutDashboard, true),
       item("Benefits", "/employee/benefits", Gift),
@@ -108,7 +113,12 @@ export const WORKSPACES: Record<WorkspaceId, Workspace> = {
     tagline: "Manage sample products, sections and facilities.",
     icon: Store,
     admin: true,
-    profile: { name: "Carmen Dela Cruz", role: "Store Admin", context: "PRG Demo Store — Cebu", initials: "CD" },
+    profile: {
+      name: "Carmen Dela Cruz",
+      role: "Store Admin",
+      context: "PRG Demo Store — Cebu",
+      initials: "CD",
+    },
     nav: [
       item("Products", "/store-admin/products", Package),
       item("Sections", "/store-admin/sections", LayoutGrid),
@@ -135,7 +145,12 @@ export const WORKSPACES: Record<WorkspaceId, Workspace> = {
     tagline: "Demo counts, roles, branches and activity.",
     icon: ShieldCheck,
     admin: true,
-    profile: { name: "Rina Navarro", role: "System Admin", context: "Head office (demo)", initials: "RN" },
+    profile: {
+      name: "Rina Navarro",
+      role: "System Admin",
+      context: "Head office (demo)",
+      initials: "RN",
+    },
     nav: [item("Overview", "/system-admin", Building2, true)],
   },
   kiosk: {
@@ -145,7 +160,12 @@ export const WORKSPACES: Record<WorkspaceId, Workspace> = {
     tagline: "Touchscreen self-service for shoppers in store.",
     icon: MonitorSmartphone,
     admin: false,
-    profile: { name: "Kiosk", role: "Self-service", context: "PRG Demo Store — Cebu", initials: "K" },
+    profile: {
+      name: "Kiosk",
+      role: "Self-service",
+      context: "PRG Demo Store — Cebu",
+      initials: "K",
+    },
     nav: [],
   },
 };

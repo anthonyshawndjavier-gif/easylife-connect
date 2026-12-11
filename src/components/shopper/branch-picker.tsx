@@ -20,7 +20,10 @@ export function BranchPicker({ className }: { className?: string }) {
         toast.success(`Branch set to ${branch?.name ?? "selected store"}`);
       }}
     >
-      <SelectTrigger aria-label="Selected demo branch" className={className ?? "h-11 w-full rounded-full bg-card sm:w-72"}>
+      <SelectTrigger
+        aria-label="Selected demo branch"
+        className={className ?? "h-11 w-full rounded-full bg-card sm:w-72"}
+      >
         <SelectValue placeholder="Choose a branch" />
       </SelectTrigger>
       <SelectContent>

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CustomerRouteImport } from './routes/customer'
+import { Route as CustomerServiceRouteImport } from './routes/customer-service'
 import { Route as EmployeeRouteImport } from './routes/employee'
 import { Route as HrAdminRouteImport } from './routes/hr-admin'
 import { Route as KioskRouteImport } from './routes/kiosk'
@@ -24,6 +25,7 @@ import { Route as CustomerStoreRouteImport } from './routes/customer.store'
 import { Route as EmployeeIndexRouteImport } from './routes/employee.index'
 import { Route as EmployeeAnnouncementsRouteImport } from './routes/employee.announcements'
 import { Route as EmployeeBenefitsRouteImport } from './routes/employee.benefits'
+import { Route as EmployeeLoginRouteImport } from './routes/employee.login'
 import { Route as EmployeeProfileRouteImport } from './routes/employee.profile'
 import { Route as EmployeeTasksRouteImport } from './routes/employee.tasks'
 import { Route as HrAdminAnnouncementsRouteImport } from './routes/hr-admin.announcements'
@@ -54,6 +56,11 @@ const AboutRoute = AboutRouteImport.update({
 const CustomerRoute = CustomerRouteImport.update({
   id: '/customer',
   path: '/customer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerServiceRoute = CustomerServiceRouteImport.update({
+  id: '/customer-service',
+  path: '/customer-service',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EmployeeRoute = EmployeeRouteImport.update({
@@ -114,6 +121,11 @@ const EmployeeAnnouncementsRoute = EmployeeAnnouncementsRouteImport.update({
 const EmployeeBenefitsRoute = EmployeeBenefitsRouteImport.update({
   id: '/benefits',
   path: '/benefits',
+  getParentRoute: () => EmployeeRoute,
+} as any)
+const EmployeeLoginRoute = EmployeeLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => EmployeeRoute,
 } as any)
 const EmployeeProfileRoute = EmployeeProfileRouteImport.update({
@@ -202,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/customer': typeof CustomerRouteWithChildren
+  '/customer-service': typeof CustomerServiceRoute
   '/employee': typeof EmployeeRouteWithChildren
   '/hr-admin': typeof HrAdminRouteWithChildren
   '/kiosk': typeof KioskRouteWithChildren
@@ -212,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/customer/store': typeof CustomerStoreRoute
   '/employee/announcements': typeof EmployeeAnnouncementsRoute
   '/employee/benefits': typeof EmployeeBenefitsRoute
+  '/employee/login': typeof EmployeeLoginRoute
   '/employee/profile': typeof EmployeeProfileRoute
   '/employee/tasks': typeof EmployeeTasksRoute
   '/hr-admin/announcements': typeof HrAdminAnnouncementsRoute
@@ -234,6 +248,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/customer-service': typeof CustomerServiceRoute
   '/hr-admin': typeof HrAdminRouteWithChildren
   '/store-admin': typeof StoreAdminRouteWithChildren
   '/customer/facilities': typeof CustomerFacilitiesRoute
@@ -241,6 +256,7 @@ export interface FileRoutesByTo {
   '/customer/store': typeof CustomerStoreRoute
   '/employee/announcements': typeof EmployeeAnnouncementsRoute
   '/employee/benefits': typeof EmployeeBenefitsRoute
+  '/employee/login': typeof EmployeeLoginRoute
   '/employee/profile': typeof EmployeeProfileRoute
   '/employee/tasks': typeof EmployeeTasksRoute
   '/hr-admin/announcements': typeof HrAdminAnnouncementsRoute
@@ -265,6 +281,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/customer': typeof CustomerRouteWithChildren
+  '/customer-service': typeof CustomerServiceRoute
   '/employee': typeof EmployeeRouteWithChildren
   '/hr-admin': typeof HrAdminRouteWithChildren
   '/kiosk': typeof KioskRouteWithChildren
@@ -275,6 +292,7 @@ export interface FileRoutesById {
   '/customer/store': typeof CustomerStoreRoute
   '/employee/announcements': typeof EmployeeAnnouncementsRoute
   '/employee/benefits': typeof EmployeeBenefitsRoute
+  '/employee/login': typeof EmployeeLoginRoute
   '/employee/profile': typeof EmployeeProfileRoute
   '/employee/tasks': typeof EmployeeTasksRoute
   '/hr-admin/announcements': typeof HrAdminAnnouncementsRoute
@@ -300,6 +318,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/customer'
+    | '/customer-service'
     | '/employee'
     | '/hr-admin'
     | '/kiosk'
@@ -310,6 +329,7 @@ export interface FileRouteTypes {
     | '/customer/store'
     | '/employee/announcements'
     | '/employee/benefits'
+    | '/employee/login'
     | '/employee/profile'
     | '/employee/tasks'
     | '/hr-admin/announcements'
@@ -332,6 +352,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/customer-service'
     | '/hr-admin'
     | '/store-admin'
     | '/customer/facilities'
@@ -339,6 +360,7 @@ export interface FileRouteTypes {
     | '/customer/store'
     | '/employee/announcements'
     | '/employee/benefits'
+    | '/employee/login'
     | '/employee/profile'
     | '/employee/tasks'
     | '/hr-admin/announcements'
@@ -362,6 +384,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/customer'
+    | '/customer-service'
     | '/employee'
     | '/hr-admin'
     | '/kiosk'
@@ -372,6 +395,7 @@ export interface FileRouteTypes {
     | '/customer/store'
     | '/employee/announcements'
     | '/employee/benefits'
+    | '/employee/login'
     | '/employee/profile'
     | '/employee/tasks'
     | '/hr-admin/announcements'
@@ -396,6 +420,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CustomerRoute: typeof CustomerRouteWithChildren
+  CustomerServiceRoute: typeof CustomerServiceRoute
   EmployeeRoute: typeof EmployeeRouteWithChildren
   HrAdminRoute: typeof HrAdminRouteWithChildren
   KioskRoute: typeof KioskRouteWithChildren
@@ -424,6 +449,13 @@ declare module '@tanstack/react-router' {
       path: '/customer'
       fullPath: '/customer'
       preLoaderRoute: typeof CustomerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer-service': {
+      id: '/customer-service'
+      path: '/customer-service'
+      fullPath: '/customer-service'
+      preLoaderRoute: typeof CustomerServiceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/employee': {
@@ -508,6 +540,13 @@ declare module '@tanstack/react-router' {
       path: '/benefits'
       fullPath: '/employee/benefits'
       preLoaderRoute: typeof EmployeeBenefitsRouteImport
+      parentRoute: typeof EmployeeRoute
+    }
+    '/employee/login': {
+      id: '/employee/login'
+      path: '/login'
+      fullPath: '/employee/login'
+      preLoaderRoute: typeof EmployeeLoginRouteImport
       parentRoute: typeof EmployeeRoute
     }
     '/employee/profile': {
@@ -650,6 +689,7 @@ const CustomerRouteWithChildren = CustomerRoute._addFileChildren(
 interface EmployeeRouteChildren {
   EmployeeAnnouncementsRoute: typeof EmployeeAnnouncementsRoute
   EmployeeBenefitsRoute: typeof EmployeeBenefitsRoute
+  EmployeeLoginRoute: typeof EmployeeLoginRoute
   EmployeeProfileRoute: typeof EmployeeProfileRoute
   EmployeeTasksRoute: typeof EmployeeTasksRoute
   EmployeeIndexRoute: typeof EmployeeIndexRoute
@@ -658,6 +698,7 @@ interface EmployeeRouteChildren {
 const EmployeeRouteChildren: EmployeeRouteChildren = {
   EmployeeAnnouncementsRoute: EmployeeAnnouncementsRoute,
   EmployeeBenefitsRoute: EmployeeBenefitsRoute,
+  EmployeeLoginRoute: EmployeeLoginRoute,
   EmployeeProfileRoute: EmployeeProfileRoute,
   EmployeeTasksRoute: EmployeeTasksRoute,
   EmployeeIndexRoute: EmployeeIndexRoute,
@@ -732,6 +773,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CustomerRoute: CustomerRouteWithChildren,
+  CustomerServiceRoute: CustomerServiceRoute,
   EmployeeRoute: EmployeeRouteWithChildren,
   HrAdminRoute: HrAdminRouteWithChildren,
   KioskRoute: KioskRouteWithChildren,

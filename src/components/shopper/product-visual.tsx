@@ -21,7 +21,10 @@ export function ProductVisual({ category, className }: { category: string; class
     <div
       role="img"
       aria-label={`Sample image placeholder for a ${category} product`}
-      className={cn("relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-secondary", className)}
+      className={cn(
+        "relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-secondary",
+        className,
+      )}
     >
       <div
         aria-hidden

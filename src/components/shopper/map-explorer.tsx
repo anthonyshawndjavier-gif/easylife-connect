@@ -40,8 +40,10 @@ export function MapExplorer({ mode, focus }: { mode: ShopMode; focus?: string | 
     );
   }
 
-  const section = selection?.kind === "section" ? sections.find((s) => s.id === selection.id) : undefined;
-  const facility = selection?.kind === "facility" ? facilities.find((f) => f.id === selection.id) : undefined;
+  const section =
+    selection?.kind === "section" ? sections.find((s) => s.id === selection.id) : undefined;
+  const facility =
+    selection?.kind === "facility" ? facilities.find((f) => f.id === selection.id) : undefined;
   const sectionProducts = section
     ? state.products.filter((p) => p.placements[branch.id] === section.id)
     : [];
@@ -51,7 +53,9 @@ export function MapExplorer({ mode, focus }: { mode: ShopMode; focus?: string | 
     cn(
       "inline-flex cursor-pointer items-center gap-2 rounded-full border font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
       kiosk ? "px-5 py-3 text-lg" : "px-3.5 py-2 text-sm",
-      active ? "border-brand bg-brand-soft text-brand" : "border-border bg-card hover:border-foreground/30",
+      active
+        ? "border-brand bg-brand-soft text-brand"
+        : "border-border bg-card hover:border-foreground/30",
     );
 
   return (
@@ -65,19 +69,33 @@ export function MapExplorer({ mode, focus }: { mode: ShopMode; focus?: string | 
           onSelect={setSelection}
         />
         <p className="mt-3 text-xs text-muted-foreground">
-          Illustrative sample map — a schematic for this prototype, not a real store floor plan and not to scale.
+          Illustrative sample map — a schematic for this prototype, not a real store floor plan and
+          not to scale.
         </p>
       </div>
 
-      <aside aria-live="polite" className="rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6 lg:self-start">
+      <aside
+        aria-live="polite"
+        className="rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6 lg:self-start"
+      >
         {section ? (
           <>
-            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Section</p>
-            <h2 className={cn("mt-1 font-semibold", kiosk ? "text-3xl" : "text-2xl")}>{section.name}</h2>
-            <p className={cn("mt-2 text-muted-foreground", kiosk ? "text-lg" : "text-sm")}>{section.description}</p>
-            <h3 className="mt-5 font-sans text-sm font-semibold tracking-normal">Sample products here</h3>
+            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              Section
+            </p>
+            <h2 className={cn("mt-1 font-semibold", kiosk ? "text-3xl" : "text-2xl")}>
+              {section.name}
+            </h2>
+            <p className={cn("mt-2 text-muted-foreground", kiosk ? "text-lg" : "text-sm")}>
+              {section.description}
+            </p>
+            <h3 className="mt-5 font-sans text-sm font-semibold tracking-normal">
+              Sample products here
+            </h3>
             {sectionProducts.length === 0 ? (
-              <p className="mt-2 text-sm text-muted-foreground">No sample products are assigned to this section.</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                No sample products are assigned to this section.
+              </p>
             ) : (
               <ul className="mt-2 divide-y divide-border">
                 {sectionProducts.map((p) => (
@@ -85,7 +103,10 @@ export function MapExplorer({ mode, focus }: { mode: ShopMode; focus?: string | 
                     <Link
                       to={SHOP_PATHS[mode].product}
                       params={{ productId: p.id }}
-                      className={cn("flex items-center justify-between gap-3 py-3 font-medium hover:text-brand", kiosk ? "text-lg" : "text-sm")}
+                      className={cn(
+                        "flex items-center justify-between gap-3 py-3 font-medium hover:text-brand",
+                        kiosk ? "text-lg" : "text-sm",
+                      )}
                     >
                       <span className="min-w-0 truncate">{p.name}</span>
                       <ArrowRight aria-hidden className="size-4 shrink-0" />
@@ -103,15 +124,21 @@ export function MapExplorer({ mode, focus }: { mode: ShopMode; focus?: string | 
             <p className="mt-4 text-xs font-medium tracking-wide text-muted-foreground uppercase">
               Facility · {FACILITY_LABELS[facility.type]}
             </p>
-            <h2 className={cn("mt-1 font-semibold", kiosk ? "text-3xl" : "text-2xl")}>{facility.name}</h2>
-            <p className={cn("mt-2 text-muted-foreground", kiosk ? "text-lg" : "text-sm")}>{facility.description}</p>
+            <h2 className={cn("mt-1 font-semibold", kiosk ? "text-3xl" : "text-2xl")}>
+              {facility.name}
+            </h2>
+            <p className={cn("mt-2 text-muted-foreground", kiosk ? "text-lg" : "text-sm")}>
+              {facility.description}
+            </p>
           </>
         ) : (
           <div className="flex flex-col items-start">
             <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-muted-foreground">
               <Hand aria-hidden className="size-5" />
             </span>
-            <h2 className={cn("mt-4 font-semibold", kiosk ? "text-2xl" : "text-xl")}>Tap a section or pin</h2>
+            <h2 className={cn("mt-4 font-semibold", kiosk ? "text-2xl" : "text-xl")}>
+              Tap a section or pin
+            </h2>
             <p className={cn("mt-1 text-muted-foreground", kiosk ? "text-lg" : "text-sm")}>
               Select any area on the map, or use the lists below, to see what is there.
             </p>
@@ -126,7 +153,13 @@ export function MapExplorer({ mode, focus }: { mode: ShopMode; focus?: string | 
             {sections.map((s) => {
               const active = selection?.kind === "section" && selection.id === s.id;
               return (
-                <button key={s.id} type="button" aria-pressed={active} className={chip(active)} onClick={() => setSelection({ kind: "section", id: s.id })}>
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={active}
+                  className={chip(active)}
+                  onClick={() => setSelection({ kind: "section", id: s.id })}
+                >
                   {s.name}
                 </button>
               );
@@ -140,7 +173,13 @@ export function MapExplorer({ mode, focus }: { mode: ShopMode; focus?: string | 
               const active = selection?.kind === "facility" && selection.id === f.id;
               const Icon = FACILITY_ICONS[f.type];
               return (
-                <button key={f.id} type="button" aria-pressed={active} className={chip(active)} onClick={() => setSelection({ kind: "facility", id: f.id })}>
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={active}
+                  className={chip(active)}
+                  onClick={() => setSelection({ kind: "facility", id: f.id })}
+                >
                   <Icon aria-hidden className="size-4" />
                   {f.name}
                 </button>

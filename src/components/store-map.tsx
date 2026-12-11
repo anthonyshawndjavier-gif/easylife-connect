@@ -56,7 +56,15 @@ export function StoreMap({
         aria-label={title}
         className="block h-auto w-full min-w-[620px] select-none"
       >
-        <rect x={0} y={0} width={COLS * CELL} height={ROWS * CELL} rx={28} className="fill-card stroke-border" strokeWidth={3} />
+        <rect
+          x={0}
+          y={0}
+          width={COLS * CELL}
+          height={ROWS * CELL}
+          rx={28}
+          className="fill-card stroke-border"
+          strokeWidth={3}
+        />
 
         {sections.map((s) => {
           const selected = selection?.kind === "section" && selection.id === s.id;
@@ -84,7 +92,9 @@ export function StoreMap({
                 strokeWidth={selected ? 5 : 2}
                 className={cn(
                   "transition-colors group-focus-visible:stroke-ring",
-                  selected ? "fill-brand-soft stroke-brand" : "fill-secondary stroke-border group-hover:fill-accent group-hover:stroke-muted-foreground",
+                  selected
+                    ? "fill-brand-soft stroke-brand"
+                    : "fill-secondary stroke-border group-hover:fill-accent group-hover:stroke-muted-foreground",
                 )}
               />
               <text
@@ -133,7 +143,15 @@ export function StoreMap({
                   selected ? "fill-brand" : "fill-primary group-hover:fill-brand",
                 )}
               />
-              <Icon x={cx - 17} y={cy - 17} width={34} height={34} strokeWidth={2} className="pointer-events-none text-primary-foreground" aria-hidden />
+              <Icon
+                x={cx - 17}
+                y={cy - 17}
+                width={34}
+                height={34}
+                strokeWidth={2}
+                className="pointer-events-none text-primary-foreground"
+                aria-hidden
+              />
               <text
                 x={cx}
                 y={cy + 62}

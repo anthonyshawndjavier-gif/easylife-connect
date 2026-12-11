@@ -31,7 +31,13 @@ export const BACK_LINK_CLASS =
   "mb-5 inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 /** Small pill used wherever content is sample data. */
-export function DemoTag({ children = "Demo content", className }: { children?: ReactNode; className?: string }) {
+export function DemoTag({
+  children = "Demo content",
+  className,
+}: {
+  children?: ReactNode;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
@@ -49,7 +55,9 @@ export const HR_DEMO_LABEL = "Demo content — requires HR validation.";
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cn("rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6", className)}>
+    <div
+      className={cn("rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6", className)}
+    >
       {children}
     </div>
   );
@@ -85,7 +93,15 @@ export function EmptyState({
   );
 }
 
-export function StatCard({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
+export function StatCard({
+  label,
+  value,
+  hint,
+}: {
+  label: string;
+  value: ReactNode;
+  hint?: string;
+}) {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 shadow-card">
       <p className="text-sm text-muted-foreground">{label}</p>
@@ -98,6 +114,19 @@ export function StatCard({ label, value, hint }: { label: string; value: ReactNo
 export function formatDate(dateKey: string): string {
   const [y, m, d] = dateKey.split("-").map(Number);
   if (!y || !m || !d) return dateKey;
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
   return `${months[m - 1] ?? ""} ${d}, ${y}`;
 }

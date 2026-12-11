@@ -84,10 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "PRG EasyLife — Prototype" },
-      { name: "description", content: "Student prototype of a unified employee and customer convenience platform for retail. Sample data only." },
+      {
+        name: "description",
+        content:
+          "Student prototype of a unified employee and customer convenience platform for retail. Sample data only.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "PRG EasyLife — Prototype" },
-      { property: "og:description", content: "Student prototype of a unified employee and customer convenience platform for retail. Sample data only." },
+      {
+        property: "og:description",
+        content:
+          "Student prototype of a unified employee and customer convenience platform for retail. Sample data only.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },

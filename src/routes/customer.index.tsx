@@ -10,7 +10,8 @@ import { useDemo } from "@/lib/demo-store";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/customer/")({
-  head: () => pageHead("Customer home", "Find products, sections and facilities in the selected demo store."),
+  head: () =>
+    pageHead("Customer home", "Find products, sections and facilities in the selected demo store."),
   component: CustomerHome,
 });
 
@@ -35,7 +36,10 @@ function CustomerHome() {
           }}
         >
           <div className="relative min-w-0 flex-1">
-            <Search aria-hidden className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-muted-foreground" />
+            <Search
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-muted-foreground"
+            />
             <input
               type="search"
               value={q}
@@ -56,12 +60,16 @@ function CustomerHome() {
       </section>
 
       <section aria-labelledby="quick-actions">
-        <h2 id="quick-actions" className="mb-4 text-xl font-semibold">Quick actions</h2>
+        <h2 id="quick-actions" className="mb-4 text-xl font-semibold">
+          Quick actions
+        </h2>
         <QuickActions mode="customer" />
       </section>
 
       <section aria-labelledby="popular">
-        <h2 id="popular" className="mb-4 text-xl font-semibold">Popular lookups</h2>
+        <h2 id="popular" className="mb-4 text-xl font-semibold">
+          Popular lookups
+        </h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {state.products.slice(0, 4).map((p) => (
             <ProductCard key={p.id} product={p} mode="customer" />

@@ -7,7 +7,11 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/customer/products/")({
   validateSearch: z.object({ q: z.string().optional(), category: z.string().optional() }),
-  head: () => pageHead("Find a product", "Search the sample catalogue and see which store section each product is in."),
+  head: () =>
+    pageHead(
+      "Find a product",
+      "Search the sample catalogue and see which store section each product is in.",
+    ),
   component: ProductsPage,
 });
 
@@ -16,7 +20,10 @@ function ProductsPage() {
   const navigate = Route.useNavigate();
   return (
     <div>
-      <PageHeader title="Find a product" description="Search the sample catalogue to see which section a product is in." />
+      <PageHeader
+        title="Find a product"
+        description="Search the sample catalogue to see which section a product is in."
+      />
       <ProductSearchView
         mode="customer"
         q={search.q ?? ""}

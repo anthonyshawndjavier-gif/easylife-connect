@@ -37,8 +37,8 @@ function About() {
         </Link>
         <h1 className="text-4xl font-semibold">About this prototype</h1>
         <p className="mt-3 text-lg text-muted-foreground">
-          PRG EasyLife is a concept built by a three-person student immersion team to explore one platform for
-          employee and customer convenience in retail.
+          PRG EasyLife is a concept built by a three-person student immersion team to explore one
+          platform for employee and customer convenience in retail.
         </p>
         <Panel className="mt-8">
           <h2 className="text-xl font-semibold">Prototype limitations</h2>
@@ -51,7 +51,8 @@ function About() {
         <Panel className="mt-5">
           <h2 className="text-xl font-semibold">Reset demo data</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Changes you make are saved in this browser only. Reset to return to the original sample data.
+            Changes you make are saved in this browser only. Reset to return to the original sample
+            data.
           </p>
           <Button
             variant="outline"

@@ -15,7 +15,10 @@ function MapPage() {
   const { focus } = Route.useSearch();
   return (
     <div>
-      <PageHeader title="Store map" description="Tap a section or a facility pin to see what is there." />
+      <PageHeader
+        title="Store map"
+        description="Tap a section or a facility pin to see what is there."
+      />
       <MapExplorer mode="customer" focus={focus} />
     </div>
   );

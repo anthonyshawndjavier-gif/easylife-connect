@@ -8,7 +8,10 @@ export function Brand({ className, inverted = false }: { className?: string; inv
     <Link
       to="/"
       aria-label="PRG EasyLife prototype launcher"
-      className={cn("flex min-w-0 items-center gap-2 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring", className)}
+      className={cn(
+        "flex min-w-0 items-center gap-2 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+        className,
+      )}
     >
       <span className="truncate font-display text-lg font-bold tracking-tight sm:text-xl">
         PRG <span className="font-medium">EasyLife</span>

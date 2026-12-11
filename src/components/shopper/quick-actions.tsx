@@ -10,8 +10,18 @@ export function QuickActions({ mode }: { mode: ShopMode }) {
   const kiosk = mode === "kiosk";
   const actions = [
     { to: p.products, label: "Find a Product", hint: "Search and see its section", icon: Search },
-    { to: p.map, label: kiosk ? "Browse Store Map" : "Store Map", hint: "Sections and facility pins", icon: MapIcon },
-    { to: p.facilities, label: "Find Facilities", hint: "Cashier, fitting room, restroom", icon: MapPinned },
+    {
+      to: p.map,
+      label: kiosk ? "Browse Store Map" : "Store Map",
+      hint: "Sections and facility pins",
+      icon: MapIcon,
+    },
+    {
+      to: p.facilities,
+      label: "Find Facilities",
+      hint: "Cashier, fitting room, restroom",
+      icon: MapPinned,
+    },
     { to: p.store, label: "Store Information", hint: "Demo hours and address", icon: Info },
   ];
   return (
@@ -25,11 +35,20 @@ export function QuickActions({ mode }: { mode: ShopMode }) {
               kiosk ? "min-h-48 p-8" : "p-5",
             )}
           >
-            <span className={cn("flex items-center justify-center rounded-full bg-primary text-primary-foreground", kiosk ? "size-16" : "size-11")}>
+            <span
+              className={cn(
+                "flex items-center justify-center rounded-full bg-primary text-primary-foreground",
+                kiosk ? "size-16" : "size-11",
+              )}
+            >
               <a.icon aria-hidden className={kiosk ? "size-7" : "size-5"} />
             </span>
-            <span className={cn("mt-4 font-display font-semibold", kiosk ? "text-3xl" : "text-lg")}>{a.label}</span>
-            <span className={cn("mt-1 text-muted-foreground", kiosk ? "text-lg" : "text-sm")}>{a.hint}</span>
+            <span className={cn("mt-4 font-display font-semibold", kiosk ? "text-3xl" : "text-lg")}>
+              {a.label}
+            </span>
+            <span className={cn("mt-1 text-muted-foreground", kiosk ? "text-lg" : "text-sm")}>
+              {a.hint}
+            </span>
           </Link>
         </li>
       ))}

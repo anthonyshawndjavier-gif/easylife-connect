@@ -42,13 +42,7 @@ export type DemoState = {
 };
 
 export type CollectionKey =
-  | "sections"
-  | "facilities"
-  | "products"
-  | "benefits"
-  | "announcements"
-  | "tasks"
-  | "users";
+  "sections" | "facilities" | "products" | "benefits" | "announcements" | "tasks" | "users";
 
 export type AuditNote = { actor: string; action: string };
 

@@ -1,5 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Clock, MapPin, PackageSearch, Phone, Search, Unplug, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Clock,
+  MapPin,
+  PackageSearch,
+  Phone,
+  Search,
+  Unplug,
+  X,
+} from "lucide-react";
 
 import { BACK_LINK_CLASS, DemoTag, EmptyState, Panel } from "@/components/common";
 import { FACILITY_ICONS } from "@/components/facility-icon";
@@ -26,13 +36,27 @@ export function ProductCard({ product, mode }: { product: Product; mode: ShopMod
     >
       <ProductVisual category={product.category} />
       <div className="flex flex-1 flex-col px-1.5 pt-4 pb-2">
-        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{product.category}</p>
-        <h3 className={cn("mt-1 font-sans font-semibold tracking-normal", kiosk ? "text-xl" : "text-base")}>
+        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          {product.category}
+        </p>
+        <h3
+          className={cn(
+            "mt-1 font-sans font-semibold tracking-normal",
+            kiosk ? "text-xl" : "text-base",
+          )}
+        >
           {product.name}
         </h3>
-        <p className={cn("mt-auto flex items-center gap-1.5 pt-3 text-muted-foreground", kiosk ? "text-base" : "text-sm")}>
+        <p
+          className={cn(
+            "mt-auto flex items-center gap-1.5 pt-3 text-muted-foreground",
+            kiosk ? "text-base" : "text-sm",
+          )}
+        >
           <MapPin aria-hidden className="size-4 shrink-0 text-brand" />
-          <span className="truncate">{section ? section.name : "Location not set for this branch"}</span>
+          <span className="truncate">
+            {section ? section.name : "Location not set for this branch"}
+          </span>
         </p>
       </div>
     </Link>
@@ -59,7 +83,13 @@ export function ProductSearchView({
   return (
     <div>
       <div className="relative">
-        <Search aria-hidden className={cn("pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground", kiosk ? "left-6 size-7" : "left-5 size-5")} />
+        <Search
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground",
+            kiosk ? "left-6 size-7" : "left-5 size-5",
+          )}
+        />
         <input
           type="search"
           value={q}
@@ -97,11 +127,18 @@ export function ProductSearchView({
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p className={cn("text-muted-foreground", kiosk ? "text-lg" : "text-sm")} aria-live="polite">
+        <p
+          className={cn("text-muted-foreground", kiosk ? "text-lg" : "text-sm")}
+          aria-live="polite"
+        >
           {results.length} {results.length === 1 ? "product" : "products"} found
         </p>
         {filtered ? (
-          <Button variant="ghost" size={kiosk ? "lg" : "sm"} onClick={() => onChange({ q: "", category: "" })}>
+          <Button
+            variant="ghost"
+            size={kiosk ? "lg" : "sm"}
+            onClick={() => onChange({ q: "", category: "" })}
+          >
             <X aria-hidden /> Clear search
           </Button>
         ) : null}
@@ -120,7 +157,12 @@ export function ProductSearchView({
           }
         />
       ) : (
-        <div className={cn("mt-4 grid gap-4", kiosk ? "sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-2 lg:grid-cols-4")}>
+        <div
+          className={cn(
+            "mt-4 grid gap-4",
+            kiosk ? "sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-2 lg:grid-cols-4",
+          )}
+        >
           {results.map((p) => (
             <ProductCard key={p.id} product={p} mode={mode} />
           ))}
@@ -164,8 +206,15 @@ export function ProductDetailView({ mode, productId }: { mode: ShopMode; product
       <div className="grid gap-6 md:grid-cols-2 md:gap-10">
         <ProductVisual category={product.category} className="rounded-2xl border border-border" />
         <div className="min-w-0">
-          <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">{product.category}</p>
-          <h1 className={cn("mt-2 font-semibold text-balance", kiosk ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl")}>
+          <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
+            {product.category}
+          </p>
+          <h1
+            className={cn(
+              "mt-2 font-semibold text-balance",
+              kiosk ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl",
+            )}
+          >
             {product.name}
           </h1>
           <p className={cn("mt-2 text-muted-foreground", kiosk ? "text-lg" : "text-sm")}>
@@ -186,11 +235,20 @@ export function ProductDetailView({ mode, productId }: { mode: ShopMode; product
             </p>
             {section ? (
               <>
-                <p className={cn("mt-2 font-display font-semibold text-brand", kiosk ? "text-4xl" : "text-3xl")}>
+                <p
+                  className={cn(
+                    "mt-2 font-display font-semibold text-brand",
+                    kiosk ? "text-4xl" : "text-3xl",
+                  )}
+                >
                   {section.name}
                 </p>
                 <p className={cn("mt-1", kiosk ? "text-lg" : "text-sm")}>{product.shelfHint}</p>
-                <Button asChild size="lg" className={cn("mt-5 rounded-full", kiosk && "h-16 px-8 text-lg")}>
+                <Button
+                  asChild
+                  size="lg"
+                  className={cn("mt-5 rounded-full", kiosk && "h-16 px-8 text-lg")}
+                >
                   <Link to={paths.map} search={{ focus: section.id }}>
                     Show on store map <ArrowRight aria-hidden />
                   </Link>
@@ -200,7 +258,8 @@ export function ProductDetailView({ mode, productId }: { mode: ShopMode; product
               <>
                 <p className="mt-2 text-xl font-semibold">Location not set for this branch</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  This sample product has no section assigned here yet. Please ask a team member at Customer Service.
+                  This sample product has no section assigned here yet. Please ask a team member at
+                  Customer Service.
                 </p>
               </>
             )}
@@ -211,10 +270,13 @@ export function ProductDetailView({ mode, productId }: { mode: ShopMode; product
             <div className="min-w-0 text-sm">
               <p className="font-medium">
                 Stock availability:{" "}
-                <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold">Not connected</span>
+                <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold">
+                  Not connected
+                </span>
               </p>
               <p className="mt-1 text-muted-foreground">
-                This prototype is not linked to inventory, so it cannot show whether the item is in stock.
+                This prototype is not linked to inventory, so it cannot show whether the item is in
+                stock.
               </p>
             </div>
           </div>
@@ -243,19 +305,46 @@ export function FacilitiesView({ mode }: { mode: ShopMode }) {
       {facilities.map((f) => {
         const Icon = FACILITY_ICONS[f.type];
         return (
-          <li key={f.id} className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6">
+          <li
+            key={f.id}
+            className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6"
+          >
             <div className="flex items-center gap-3">
-              <span className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground", kiosk ? "size-14" : "size-11")}>
+              <span
+                className={cn(
+                  "flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground",
+                  kiosk ? "size-14" : "size-11",
+                )}
+              >
                 <Icon aria-hidden className={kiosk ? "size-6" : "size-5"} />
               </span>
               <div className="min-w-0">
-                <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{FACILITY_LABELS[f.type]}</p>
-                <h2 className={cn("truncate font-sans font-semibold tracking-normal", kiosk ? "text-2xl" : "text-lg")}>{f.name}</h2>
+                <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  {FACILITY_LABELS[f.type]}
+                </p>
+                <h2
+                  className={cn(
+                    "truncate font-sans font-semibold tracking-normal",
+                    kiosk ? "text-2xl" : "text-lg",
+                  )}
+                >
+                  {f.name}
+                </h2>
               </div>
             </div>
-            <p className={cn("mt-4 flex-1 text-muted-foreground", kiosk ? "text-lg" : "text-sm")}>{f.description}</p>
-            <Button asChild variant="outline" className={cn("mt-5 self-start rounded-full", kiosk && "h-14 px-6 text-lg")}>
-              <Link to={SHOP_PATHS[mode].map} search={{ focus: f.id }} aria-label={`Show ${f.name} on the map`}>
+            <p className={cn("mt-4 flex-1 text-muted-foreground", kiosk ? "text-lg" : "text-sm")}>
+              {f.description}
+            </p>
+            <Button
+              asChild
+              variant="outline"
+              className={cn("mt-5 self-start rounded-full", kiosk && "h-14 px-6 text-lg")}
+            >
+              <Link
+                to={SHOP_PATHS[mode].map}
+                search={{ focus: f.id }}
+                aria-label={`Show ${f.name} on the map`}
+              >
                 Show on map <ArrowRight aria-hidden />
               </Link>
             </Button>
@@ -313,14 +402,17 @@ export function StoreInfoView({ mode }: { mode: ShopMode }) {
           <tbody>
             {branch.hours.map((h) => (
               <tr key={h.days} className="border-b border-border last:border-0">
-                <th scope="row" className="py-3 pr-4 text-left font-medium">{h.days}</th>
+                <th scope="row" className="py-3 pr-4 text-left font-medium">
+                  {h.days}
+                </th>
                 <td className="py-3 text-right text-muted-foreground tabular-nums">{h.time}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="mt-4 text-xs text-muted-foreground">
-          Hours are sample values for this prototype{branch.status === "Setup pending" ? "; this branch is still being set up" : ""}.
+          Hours are sample values for this prototype
+          {branch.status === "Setup pending" ? "; this branch is still being set up" : ""}.
         </p>
       </Panel>
     </div>
